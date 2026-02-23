@@ -1,12 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import engine, Base
-from .routers import auth, produtos, fornecedores, lotes, movimentacoes, estoque, dashboard
+from .routers import auth, produtos, fornecedores, lotes, movimentacoes, estoque, dashboard, clientes, logistica, avisos, admin, import_export
+from .seed import seed_db
 
 # Create tables
 Base.metadata.create_all(bind=engine)
+seed_db()
 
-app = FastAPI(title="Stock Management API")
+app = FastAPI(title="VidaRações Management API")
 
 # CORS
 app.add_middleware(
@@ -18,14 +20,19 @@ app.add_middleware(
 )
 
 # Routers
-app.include_router(auth.router)
-app.include_router(produtos.router)
-app.include_router(fornecedores.router)
-app.include_router(lotes.router)
-app.include_router(movimentacoes.router)
-app.include_router(estoque.router)
-app.include_router(dashboard.router)
+app.include_router(auth.router, prefix="/api")
+app.include_router(produtos.router, prefix="/api")
+app.include_router(fornecedores.router, prefix="/api")
+app.include_router(clientes.router, prefix="/api")
+app.include_router(lotes.router, prefix="/api")
+app.include_router(movimentacoes.router, prefix="/api")
+app.include_router(estoque.router, prefix="/api")
+app.include_router(dashboard.router, prefix="/api")
+app.include_router(logistica.router, prefix="/api")
+app.include_router(avisos.router, prefix="/api")
+app.include_router(admin.router, prefix="/api")
+app.include_router(import_export.router, prefix="/api")
 
 @app.get("/")
 def read_root():
-    return {"message": "API is running"}
+    return {"message": "VidaRações API is running"}
